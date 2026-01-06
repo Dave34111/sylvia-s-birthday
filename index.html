@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Lil Siz 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow-x: hidden;
+        color: #333;
+    }
+
+    .container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 25px;
+        padding: 40px;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 2.7em;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-weight: normal;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.1em;
+        line-height: 1.6;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .gallery img {
+        width: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+        height: 130px;
+    }
+
+    .btn {
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1em;
+        border-radius: 30px;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #e63956;
+    }
+
+    footer {
+        margin-top: 30px;
+        font-size: 0.9em;
+        color: #777;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<audio id="music" loop>
+    <source src="birthday.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="card">
+        <h1>Happy Birthday 🎉</h1>
+        <h2>Sylvia 💖</h2>
+
+        <p>
+            Today is a celebration of you — your kindness, your strength,
+            and the quiet magic you bring into every space you enter.
+            You are deeply loved and endlessly appreciated.
+            May this year bring you endless happiness, exciting adventures,
+            and dreams coming true. Cheers to another beautiful chapter
+            ahead!
+        </p>
+
+        <div class="gallery">
+            <!-- Add your photos here -->
+            <img src="Img1.jpeg" alt="Birthday photo 1">
+            <img src="Img2.jpeg" alt="Birthday photo 2">
+            <img src="Img3.jpeg" alt="Birthday photo 3">
+            <img src="Img4.jpeg" alt="Birthday photo 4">
+        </div>
+
+        <button class="btn" onclick="toggleMusic()">🎵 Play / Pause Music</button>
+
+        <footer>
+            With all my love,<br>
+            <strong>Your Brother 😌</strong>
+        </footer>
+    </div>
+</div>
+
+<script>
+/* 🎉 CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+for (let i = 0; i < 120; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 8,
+        color: `hsl(${Math.random() * 360}, 100%, 60%)`
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        c.y += c.d * 0.4;
+        if (c.y > canvas.height) c.y = 0;
+    });
+    requestAnimationFrame(drawConfetti);
+}
+drawConfetti();
+
+/* 🎵 MUSIC */
+const music = document.getElementById("music");
+function toggleMusic() {
+    if (music.paused) music.play();
+    else music.pause();
+}
+</script>
+
+<script>
+music.volume = 0; // start silent
+
+function fadeInAudio(audio, targetVolume = 1, duration = 5000) {
+    let step = 0.02; // volume step
+    let interval = duration / (targetVolume / step); // timing per step
+    let vol = 0;
+    audio.play().catch(() => {});
+    const fade = setInterval(() => {
+        vol += step;
+        if (vol >= targetVolume) {
+            audio.volume = targetVolume;
+            clearInterval(fade);
+        } else {
+            audio.volume = vol;
+        }
+    }, interval);
+}
+
+// Wait 2 seconds, then start music with fade-in
+setTimeout(() => {
+    fadeInAudio(music, 1, 5000); // fade to full volume over 5 seconds
+}, 2000);
+</script>
+
+</body>
+</html>
